@@ -1,0 +1,2 @@
+ALTER TABLE public.gallery_items ADD COLUMN IF NOT EXISTS is_cover boolean NOT NULL DEFAULT false;
+CREATE UNIQUE INDEX IF NOT EXISTS gallery_items_one_cover_per_collection ON public.gallery_items (collection) WHERE is_cover = true AND collection IS NOT NULL;

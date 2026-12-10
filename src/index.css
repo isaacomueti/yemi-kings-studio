@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Yemi Kings — dark cinematic theme (single mode) */
+    --yk-vh: 100dvh;
+    --background: 228 22% 4%;      /* #07080c */
+    --foreground: 35 28% 92%;      /* #efe9e1 */
+    --card: 228 18% 6%;            /* #0a0b11 */
+    --card-foreground: 35 28% 92%;
+    --popover: 228 18% 6%;
+    --popover-foreground: 35 28% 92%;
+
+    --primary: 0 0% 92%;           /* near-white */
+    --primary-foreground: 0 0% 6%;
+
+    --secondary: 228 14% 12%;
+    --secondary-foreground: 35 18% 88%;
+
+    --muted: 228 12% 12%;
+    --muted-foreground: 34 12% 64%; /* #a39c91 */
+
+    --accent: 0 0% 60%;             /* mid grey */
+    --accent-foreground: 0 0% 6%;
+
+    --destructive: 0 60% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 100% / 0.08;
+    --input: 0 0% 100% / 0.12;
+    --ring: 0 0% 80%;
+    --radius: 0.125rem;
+
+    /* YK signature accents — warm red + cool blue glow combo */
+    --yk-red: 0 78% 52%;
+    --yk-blue: 215 75% 55%;
+    --yk-text: 35 28% 92%;
+    --yk-muted: 34 12% 64%;
+    --yk-dim: 34 8% 48%;
+
+    --sidebar-background: 228 18% 6%;
+    --sidebar-foreground: 35 18% 80%;
+    --sidebar-primary: 0 0% 88%;
+    --sidebar-primary-foreground: 35 28% 96%;
+    --sidebar-accent: 228 14% 10%;
+    --sidebar-accent-foreground: 35 18% 88%;
+    --sidebar-border: 228 12% 14%;
+    --sidebar-ring: 0 0% 80%;
+  }
+
+  .dark { /* dark is the only mode; alias to :root */ }
+}
+
+@supports not (height: 100dvh) {
+  :root { --yk-vh: 100vh; }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+    @apply font-normal tracking-tight;
+  }
+  ::selection { background: hsl(0 0% 90%); color: #000; }
+}
+
+@layer components {
+  .yk-eyebrow {
+    @apply inline-flex items-center gap-3.5 font-body text-[11.5px] uppercase tracking-[0.3em];
+    color: hsl(var(--yk-dim));
+  }
+  .yk-eyebrow::before {
+    content: '';
+    @apply block w-[34px] h-px;
+    background: linear-gradient(90deg, hsl(var(--yk-red)), hsl(var(--yk-blue)));
+  }
+  .yk-cta-glow {
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.18),
+      0 0 40px hsl(var(--yk-blue) / 0.25),
+      0 0 60px hsl(var(--yk-red) / 0.18);
+  }
+  .yk-label {
+    @apply font-body text-[11px] uppercase tracking-[0.2em];
+    color: hsl(34 6% 55%);
+  }
+  .yk-divider {
+    background: linear-gradient(90deg, hsl(var(--yk-red)), hsl(var(--yk-blue)));
+  }
+  .container-yk {
+    @apply mx-auto;
+    padding-left: clamp(20px, 5vw, 90px);
+    padding-right: clamp(20px, 5vw, 90px);
+    max-width: 1480px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  @keyframes yk-bob {
+    0%,100% { transform: translateY(0); opacity: .5; }
+    50% { transform: translateY(10px); opacity: 1; }
+  }
+  .animate-yk-bob { animation: yk-bob 1.9s ease-in-out infinite; }
+  @keyframes yk-kenburns {
+    0%   { transform: scale(1.04) translate3d(0, 0, 0); }
+    100% { transform: scale(1.14) translate3d(-1.2%, -1.2%, 0); }
+  }
+  .animate-yk-kenburns {
+    animation: yk-kenburns 14s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-yk-kenburns { animation: none; }
+  }
+}
+
+/* Article (Tiptap) prose */
+.article-prose .ProseMirror,
+.article-prose {
+  color: hsl(var(--foreground) / 0.85);
+  font-family: var(--font-body, inherit);
+  line-height: 1.75;
+  font-size: 1rem;
+}
+.article-prose h1 { font-family: var(--font-display, serif); font-size: 2.25rem; margin: 2rem 0 1rem; color: hsl(var(--primary)); }
+.article-prose h2 { font-family: var(--font-display, serif); font-size: 1.75rem; margin: 1.75rem 0 0.85rem; color: white; }
+.article-prose h3 { font-size: 1.35rem; margin: 1.5rem 0 0.6rem; color: white; }
+.article-prose h4 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; color: white; }
+.article-prose p { margin: 0 0 1.1rem; }
+.article-prose a { color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 3px; }
+.article-prose blockquote { border-left: 2px solid hsl(var(--primary)); padding-left: 1rem; font-style: italic; color: hsl(var(--primary) / 0.9); margin: 1.5rem 0; font-size: 1.15rem; }
+.article-prose ul, .article-prose ol { margin: 0 0 1.1rem 1.5rem; }
+.article-prose li { margin: 0.25rem 0; }
+.article-prose hr { border: none; border-top: 1px solid hsl(var(--primary) / 0.3); margin: 2.5rem 0; }
+.article-prose img { width: 100%; border-radius: 4px; margin: 1.5rem 0; border: 1px solid rgba(255,255,255,0.1); }
+.article-prose iframe { width: 100%; aspect-ratio: 16/9; height: auto; border-radius: 4px; margin: 1.5rem 0; }
+.article-prose .ProseMirror:focus { outline: none; }
+.article-prose .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: hsl(var(--muted-foreground));
+  pointer-events: none; float: left; height: 0;
+}
+
+/* === Client view print/save deterrents (scoped via ClientGuard) === */
+body[data-client="1"] img, body[data-client="1"] [data-protected="1"] {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media print {
+  body[data-client="1"] { display: none !important; }
+  body[data-client="1"]::after {
+    content: "Printing is disabled on protected galleries.";
+    display: block; padding: 2rem; font-family: sans-serif;
+  }
+}

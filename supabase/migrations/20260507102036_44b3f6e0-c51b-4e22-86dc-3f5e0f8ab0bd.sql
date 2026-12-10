@@ -1,0 +1,1 @@
+ALTER TABLE public.hall_of_fame_queens ADD COLUMN IF NOT EXISTS bio_rich jsonb;

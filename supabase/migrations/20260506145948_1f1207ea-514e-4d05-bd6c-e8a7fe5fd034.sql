@@ -1,0 +1,1 @@
+UPDATE public.app_settings SET hero_video_url='https://res.cloudinary.com/dm9k1oaik/video/upload/v1778078796/Copy_of_WorldCharming_3_w9gwjo.mp4' WHERE id=1;
