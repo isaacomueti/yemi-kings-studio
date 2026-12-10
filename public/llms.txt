@@ -1,0 +1,20 @@
+# Yemi Kings Studios
+
+> Yemi Kings is a portrait, editorial, and wedding photography studio capturing true essence. We specialise in studio portraits, on-location editorial shoots, and full-day wedding coverage.
+
+Services:
+- Portrait sessions (studio and on-location)
+- Editorial and brand photography
+- Wedding coverage with curated delivery
+- Private galleries — password-protected shareable albums for individual clients
+- Studio session workflow — clients preview, select, and download their photos online
+
+## Public
+- [Home](/): Overview, recent work, and contact.
+- [Gallery](/gallery): Public portfolio of selected work.
+
+## Client portal
+- [Sign in / Create account](/auth): Studio clients sign in to view and download their sessions.
+- [My sessions](/my): Client dashboard with previews, selection, and final delivery.
+- [Book Me](/book-me): Book a training, styling or production engagement.
+- [Contact](/contact): Get in touch with the house.
